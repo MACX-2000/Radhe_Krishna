@@ -35,18 +35,31 @@ function Index() {
   }, [dark]);
 
   useEffect(() => {
-    if (!audioRef.current) {
-      // Soft ambient flute (royalty-free stream). Falls back gracefully if blocked.
-      audioRef.current = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_1718e937a2.mp3?filename=indian-flute-meditation-101385.mp3");
-      audioRef.current.loop = true;
-      audioRef.current.volume = 0.25;
+    if (music && !audioRef.current) {
+      const a = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_1718e937a2.mp3?filename=indian-flute-meditation-101385.mp3");
+      a.loop = true;
+      a.volume = 0.25;
+      audioRef.current = a;
     }
+    const a = audioRef.current;
+    if (!a) return;
     if (music) {
-      audioRef.current.play().catch(() => { /* autoplay blocked */ });
+      a.muted = false;
+      a.play().catch(() => {});
     } else {
-      audioRef.current.pause();
+      a.pause();
+      a.muted = true;
+      try { a.currentTime = 0; } catch {}
     }
   }, [music]);
+
+  useEffect(() => () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.src = "";
+      audioRef.current = null;
+    }
+  }, []);
 
   return (
     <div className="min-h-screen relative">
