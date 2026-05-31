@@ -1,24 +1,27 @@
 import radhaKrishna from "@/assets/radha-krishna.jpg";
 import vrindavan from "@/assets/vrindavan.jpg";
-import premanand from "@/assets/premanand-maharaj.jpg";
 import godsPlan from "@/assets/darshan-gods-plan.jpg";
 import collage from "@/assets/darshan-collage.jpg";
-import vrindavanCollage from "@/assets/darshan-vrindavan-collage.png";
 import godsPlanWide from "@/assets/darshan-gods-plan-wide.png";
 import maharajBest from "@/assets/darshan-maharaj-best.png";
-import maharajBetter from "@/assets/darshan-maharaj-better.png";
 
 const items = [
   { src: radhaKrishna, title: "Radha Krishna", sub: "Eternal divine love", quote: "जय श्री राधे कृष्ण" },
   { src: vrindavan, title: "Vrindavan", sub: "The sacred land of leela", quote: "वृन्दावन धाम की जय" },
-  { src: premanand, title: "Premanand Maharaj Ji", sub: "Saint of pure devotion", quote: "राधे राधे जपिए" },
   { src: godsPlan, title: "God's Plan", sub: "Surrender to His will", quote: "॥ कृष्णं वन्दे जगद्गुरुम् ॥" },
   { src: collage, title: "Bhakti Darshan", sub: "Hare Krishna Mahamantra", quote: "हरे कृष्ण हरे कृष्ण" },
-  { src: vrindavanCollage, title: "Vrindavan Leela", sub: "Krishna sada sahayate", quote: "कृष्णं सदा सहायते" },
   { src: godsPlanWide, title: "Divine Sky", sub: "He holds every plan", quote: "सर्वं कृष्णमयं जगत्" },
   { src: maharajBest, title: "Shri Maharaj Ji", sub: "Blessings of the Guru", quote: "गुरु कृपा केवलम्" },
-  { src: maharajBetter, title: "Satsang Aashirwad", sub: "Radiance of devotion", quote: "राधे राधे ॥" },
 ];
+
+function handleDownload(src: string, title: string) {
+  const link = document.createElement("a");
+  link.href = src;
+  link.download = `${title}.jpg`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
 
 export function Gallery() {
   return (
@@ -36,13 +39,20 @@ export function Gallery() {
               style={{ animationDelay: `${i * 0.08}s` }}
             >
               <div className="absolute -inset-1 rounded-3xl aura opacity-0 group-hover:opacity-60 blur-xl transition-opacity duration-500 -z-10" />
-              <div className="aspect-[4/5] overflow-hidden">
+              <div className="aspect-[4/5] overflow-hidden relative">
                 <img
                   src={it.src}
                   alt={it.title}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
+                <button
+                  onClick={() => handleDownload(it.src, it.title)}
+                  className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-foreground px-3 py-1.5 rounded-full text-sm font-medium shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white"
+                  aria-label={`Download ${it.title}`}
+                >
+                  Download
+                </button>
               </div>
               <div className="p-6 text-center">
                 <h3 className="font-display text-2xl text-foreground">{it.title}</h3>
