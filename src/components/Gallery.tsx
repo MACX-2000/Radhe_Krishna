@@ -1,23 +1,17 @@
 import radhaKrishna from "@/assets/radha-krishna.jpg";
 import vrindavan from "@/assets/vrindavan.jpg";
-import premanand from "@/assets/premanand-maharaj.jpg";
 import godsPlan from "@/assets/darshan-gods-plan.jpg";
 import collage from "@/assets/darshan-collage.jpg";
-import vrindavanCollage from "@/assets/darshan-vrindavan-collage.png";
 import godsPlanWide from "@/assets/darshan-gods-plan-wide.png";
 import maharajBest from "@/assets/darshan-maharaj-best.png";
-import maharajBetter from "@/assets/darshan-maharaj-better.png";
 
 const items = [
   { src: radhaKrishna, title: "Radha Krishna", sub: "Eternal divine love", quote: "जय श्री राधे कृष्ण" },
   { src: vrindavan, title: "Vrindavan", sub: "The sacred land of leela", quote: "वृन्दावन धाम की जय" },
-  { src: premanand, title: "Premanand Maharaj Ji", sub: "Saint of pure devotion", quote: "राधे राधे जपिए" },
   { src: godsPlan, title: "God's Plan", sub: "Surrender to His will", quote: "॥ कृष्णं वन्दे जगद्गुरुम् ॥" },
   { src: collage, title: "Bhakti Darshan", sub: "Hare Krishna Mahamantra", quote: "हरे कृष्ण हरे कृष्ण" },
-  { src: vrindavanCollage, title: "Vrindavan Leela", sub: "Krishna sada sahayate", quote: "कृष्णं सदा सहायते" },
   { src: godsPlanWide, title: "Divine Sky", sub: "He holds every plan", quote: "सर्वं कृष्णमयं जगत्" },
   { src: maharajBest, title: "Shri Maharaj Ji", sub: "Blessings of the Guru", quote: "गुरु कृपा केवलम्" },
-  { src: maharajBetter, title: "Satsang Aashirwad", sub: "Radiance of devotion", quote: "राधे राधे ॥" },
 ];
 
 export function Gallery() {
