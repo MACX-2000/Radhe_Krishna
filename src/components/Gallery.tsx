@@ -14,6 +14,15 @@ const items = [
   { src: maharajBest, title: "Shri Maharaj Ji", sub: "Blessings of the Guru", quote: "गुरु कृपा केवलम्" },
 ];
 
+function handleDownload(src: string, title: string) {
+  const link = document.createElement("a");
+  link.href = src;
+  link.download = `${title}.jpg`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
 export function Gallery() {
   return (
     <section id="gallery" className="py-20 px-4">
@@ -30,13 +39,20 @@ export function Gallery() {
               style={{ animationDelay: `${i * 0.08}s` }}
             >
               <div className="absolute -inset-1 rounded-3xl aura opacity-0 group-hover:opacity-60 blur-xl transition-opacity duration-500 -z-10" />
-              <div className="aspect-[4/5] overflow-hidden">
+              <div className="aspect-[4/5] overflow-hidden relative">
                 <img
                   src={it.src}
                   alt={it.title}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
+                <button
+                  onClick={() => handleDownload(it.src, it.title)}
+                  className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-foreground px-3 py-1.5 rounded-full text-sm font-medium shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white"
+                  aria-label={`Download ${it.title}`}
+                >
+                  Download
+                </button>
               </div>
               <div className="p-6 text-center">
                 <h3 className="font-display text-2xl text-foreground">{it.title}</h3>
