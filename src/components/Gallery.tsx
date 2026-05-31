@@ -1,26 +1,23 @@
 import radhaKrishna from "@/assets/radha-krishna.jpg";
 import vrindavan from "@/assets/vrindavan.jpg";
 import premanand from "@/assets/premanand-maharaj.jpg";
+import godsPlan from "@/assets/darshan-gods-plan.jpg";
+import collage from "@/assets/darshan-collage.jpg";
+import vrindavanCollage from "@/assets/darshan-vrindavan-collage.png";
+import godsPlanWide from "@/assets/darshan-gods-plan-wide.png";
+import maharajBest from "@/assets/darshan-maharaj-best.png";
+import maharajBetter from "@/assets/darshan-maharaj-better.png";
 
 const items = [
-  {
-    src: radhaKrishna,
-    title: "Radha Krishna",
-    sub: "Eternal divine love",
-    quote: "जय श्री राधे कृष्ण",
-  },
-  {
-    src: vrindavan,
-    title: "Vrindavan",
-    sub: "The sacred land of leela",
-    quote: "वृन्दावन धाम की जय",
-  },
-  {
-    src: premanand,
-    title: "Premanand Maharaj Ji",
-    sub: "Saint of pure devotion",
-    quote: "राधे राधे जपिए",
-  },
+  { src: radhaKrishna, title: "Radha Krishna", sub: "Eternal divine love", quote: "जय श्री राधे कृष्ण" },
+  { src: vrindavan, title: "Vrindavan", sub: "The sacred land of leela", quote: "वृन्दावन धाम की जय" },
+  { src: premanand, title: "Premanand Maharaj Ji", sub: "Saint of pure devotion", quote: "राधे राधे जपिए" },
+  { src: godsPlan, title: "God's Plan", sub: "Surrender to His will", quote: "॥ कृष्णं वन्दे जगद्गुरुम् ॥" },
+  { src: collage, title: "Bhakti Darshan", sub: "Hare Krishna Mahamantra", quote: "हरे कृष्ण हरे कृष्ण" },
+  { src: vrindavanCollage, title: "Vrindavan Leela", sub: "Krishna sada sahayate", quote: "कृष्णं सदा सहायते" },
+  { src: godsPlanWide, title: "Divine Sky", sub: "He holds every plan", quote: "सर्वं कृष्णमयं जगत्" },
+  { src: maharajBest, title: "Shri Maharaj Ji", sub: "Blessings of the Guru", quote: "गुरु कृपा केवलम्" },
+  { src: maharajBetter, title: "Satsang Aashirwad", sub: "Radiance of devotion", quote: "राधे राधे ॥" },
 ];
 
 export function Gallery() {
@@ -31,12 +28,12 @@ export function Gallery() {
           <h2 className="font-display text-4xl md:text-5xl text-divine mb-3">Divine Darshan</h2>
           <p className="text-muted-foreground">A glimpse of Vrindavan, Radha Krishna, and devotion</p>
         </div>
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3">
           {items.map((it, i) => (
             <article
               key={it.title}
               className="group relative rounded-3xl overflow-hidden glass-card transition-all duration-500 hover:-translate-y-2 hover:shadow-glow animate-rise"
-              style={{ animationDelay: `${i * 0.1}s` }}
+              style={{ animationDelay: `${i * 0.08}s` }}
             >
               <div className="absolute -inset-1 rounded-3xl aura opacity-0 group-hover:opacity-60 blur-xl transition-opacity duration-500 -z-10" />
               <div className="aspect-[4/5] overflow-hidden">
@@ -44,8 +41,6 @@ export function Gallery() {
                   src={it.src}
                   alt={it.title}
                   loading="lazy"
-                  width={1024}
-                  height={1280}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
