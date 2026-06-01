@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Mala } from "./Mala";
-import { playBell, playCelebration } from "@/lib/sounds";
+import { playBell, playCelebration, setTapVolume } from "@/lib/sounds";
 import { Button } from "@/components/ui/button";
-import { RotateCcw, Bell, BellOff } from "lucide-react";
+import { Slider } from "@/components/ui/slider";
+import { RotateCcw, Bell, BellOff, Volume2 } from "lucide-react";
+
 
 const TOTAL = 108;
 const STORAGE_KEY = "radhe-mala-progress-v1";
