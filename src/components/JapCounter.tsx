@@ -19,7 +19,11 @@ export function JapCounter({ soundOn, setSoundOn }: { soundOn: boolean; setSound
   const [today, setToday] = useState(0);
   const [justAdded, setJustAdded] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
+  const [volume, setVolume] = useState(0.8);
   const tickRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => { setTapVolume(volume); }, [volume]);
+
 
   // load
   useEffect(() => {
