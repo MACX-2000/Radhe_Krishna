@@ -113,7 +113,7 @@ export function JapCounter({ soundOn, setSoundOn }: { soundOn: boolean; setSound
             </Button>
             <Button variant="ghost" size="sm" onClick={() => setSoundOn(!soundOn)} className="rounded-full">
               {soundOn ? <Bell className="w-4 h-4" /> : <BellOff className="w-4 h-4" />}
-              {soundOn ? "Bell On" : "Bell Off"}
+              {soundOn ? "Voice On" : "Voice Off"}
             </Button>
           </div>
         </div>
