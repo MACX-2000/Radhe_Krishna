@@ -36,7 +36,7 @@ function Index() {
 
   useEffect(() => {
     if (music && !audioRef.current) {
-      const a = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_1718e937a2.mp3?filename=indian-flute-meditation-101385.mp3");
+      const a = new Audio("/bhajan.mp3");
       a.loop = true;
       a.volume = 0.25;
       audioRef.current = a;
