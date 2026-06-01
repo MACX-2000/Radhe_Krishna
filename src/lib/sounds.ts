@@ -1,4 +1,6 @@
 let ctx: AudioContext | null = null;
+let tapAudio: HTMLAudioElement | null = null;
+let tapVolume = 0.8;
 
 function getCtx() {
   if (typeof window === "undefined") return null;
@@ -6,23 +8,23 @@ function getCtx() {
   return ctx;
 }
 
-// Speak "Radhe" once using browser speech synthesis.
-// Cancels any in-flight utterance so each tap = one fresh "Radhe".
+export function setTapVolume(v: number) {
+  tapVolume = Math.max(0, Math.min(1, v));
+  if (tapAudio) tapAudio.volume = tapVolume;
+}
+
+// Play the "Radhe" audio clip once per tap.
 export function playBell() {
   if (typeof window === "undefined") return;
-  const synth = window.speechSynthesis;
-  if (!synth) return;
   try {
-    synth.cancel();
-    const u = new SpeechSynthesisUtterance("Radhe");
-    u.lang = "hi-IN";
-    u.rate = 1;
-    u.pitch = 1.15;
-    u.volume = 1;
-    const voices = synth.getVoices();
-    const hindi = voices.find((v) => v.lang?.toLowerCase().startsWith("hi"));
-    if (hindi) u.voice = hindi;
-    synth.speak(u);
+    if (!tapAudio) {
+      tapAudio = new Audio("/radhe-tap.mp3");
+      tapAudio.preload = "auto";
+    }
+    tapAudio.pause();
+    tapAudio.currentTime = 0;
+    tapAudio.volume = tapVolume;
+    tapAudio.play().catch(() => {});
   } catch { /* noop */ }
 }
 

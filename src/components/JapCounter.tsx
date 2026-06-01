@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Mala } from "./Mala";
-import { playBell, playCelebration } from "@/lib/sounds";
+import { playBell, playCelebration, setTapVolume } from "@/lib/sounds";
 import { Button } from "@/components/ui/button";
-import { RotateCcw, Bell, BellOff } from "lucide-react";
+import { Slider } from "@/components/ui/slider";
+import { RotateCcw, Bell, BellOff, Volume2 } from "lucide-react";
+
 
 const TOTAL = 108;
 const STORAGE_KEY = "radhe-mala-progress-v1";
@@ -17,7 +19,11 @@ export function JapCounter({ soundOn, setSoundOn }: { soundOn: boolean; setSound
   const [today, setToday] = useState(0);
   const [justAdded, setJustAdded] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
+  const [volume, setVolume] = useState(0.8);
   const tickRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => { setTapVolume(volume); }, [volume]);
+
 
   // load
   useEffect(() => {
@@ -115,6 +121,17 @@ export function JapCounter({ soundOn, setSoundOn }: { soundOn: boolean; setSound
               {soundOn ? <Bell className="w-4 h-4" /> : <BellOff className="w-4 h-4" />}
               {soundOn ? "Voice On" : "Voice Off"}
             </Button>
+            <div className="glass-card rounded-full px-4 py-2 flex items-center gap-3 min-w-[180px]">
+              <Volume2 className="w-4 h-4 text-muted-foreground" />
+              <Slider
+                value={[volume * 100]}
+                max={100}
+                step={1}
+                onValueChange={(v) => setVolume((v[0] ?? 0) / 100)}
+                aria-label="Radhe voice volume"
+              />
+            </div>
+
           </div>
         </div>
       </div>
