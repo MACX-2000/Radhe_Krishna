@@ -121,6 +121,17 @@ export function JapCounter({ soundOn, setSoundOn }: { soundOn: boolean; setSound
               {soundOn ? <Bell className="w-4 h-4" /> : <BellOff className="w-4 h-4" />}
               {soundOn ? "Voice On" : "Voice Off"}
             </Button>
+            <div className="glass-card rounded-full px-4 py-2 flex items-center gap-3 min-w-[180px]">
+              <Volume2 className="w-4 h-4 text-muted-foreground" />
+              <Slider
+                value={[volume * 100]}
+                max={100}
+                step={1}
+                onValueChange={(v) => setVolume((v[0] ?? 0) / 100)}
+                aria-label="Radhe voice volume"
+              />
+            </div>
+
           </div>
         </div>
       </div>
